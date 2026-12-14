@@ -280,10 +280,10 @@ if (stillTrue.length) {
   console.warn(`  warning: ${stillTrue.length} entr(y|ies) still use selected={true}; give them a rank`);
 }
 
-const wrongly = pubs.filter((p) => p.selected && !/^(Published|Accepted)/i.test(p.status));
+const wrongly = pubs.filter((p) => p.selected && !/^(Published|Accepted|Preprint)/i.test(p.status));
 if (wrongly.length) {
   throw new Error(
-    `selected but not published or accepted: ${wrongly.map((p) => p.key).join(', ')}`,
+    `selected but not published, accepted, or preprint: ${wrongly.map((p) => p.key).join(', ')}`,
   );
 }
 

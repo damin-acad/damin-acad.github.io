@@ -1,0 +1,716 @@
+---
+/**
+ * 3-Zone Calibration Deck (Option F DNA):
+ *   1. Researcher Plate — live 4×4 Bayer halftone portrait of Danial Amin (/prof_pic.jpg)
+ *   2. Postdoc & Faculty Research Agenda — 3 pillars + search-committee packet triggers
+ *   3. Interactive Corpus Matrix — 1 square block = 1 real paper from papers.bib (N = 38)
+ */
+import site from '../data/site.json';
+import cv from '../data/cv.json';
+import { publications as pubs, tally, coauthors, isPreprint, venueOf } from '../lib/publications';
+
+type Section = { title: string; type?: string; contents?: any };
+const cvMap = Object.fromEntries(
+  (cv as Section[])
+    .filter((s) => s.type === 'map')
+    .flatMap((s) => (s.contents as { name: string; value: any }[]).map((r) => [r.name, r.value])),
+);
+
+const langs = String(cvMap['Languages'] ?? '')
+  .split(',')
+  .map((s) => s.replace(/\s*\([^)]*\)\s*$/, '').trim())
+  .filter(Boolean);
+
+// Group all real publications by year descending for the clickable Corpus Matrix
+const years = [...new Set(pubs.map((p) => p.year).filter(Boolean) as number[])].sort((a, b) => b - a);
+const matrixRows = years.map((yr) => {
+  const rowPubs = pubs
+    .filter((p) => p.year === yr)
+    .sort((a, b) => {
+      const rank = (x: (typeof pubs)[number]) =>
+        isPreprint(x) ? 1 : x.underReview ? 2 : 0;
+      return rank(a) - rank(b);
+    });
+  return { year: yr, items: rowPubs };
+});
+
+const defaultPaper = pubs.find((p) => p.selected === 1) ?? pubs[0];
+const allBibtex = pubs.map((p) => p.raw).join('\n\n');
+---
+
+<section class="deck" id="research-statement" aria-label="Researcher profile, agenda, and corpus matrix">
+  <!-- ZONE 1: RESEARCHER PLATE -->
+  <div class="zone zone-plate">
+    <span class="xh-top" aria-hidden="true">+</span>
+    <div class="z-label">
+      <span>RESEARCHER PLATE</span>
+      <strong>D. AMIN</strong>
+    </div>
+    <canvas
+      id="acadPortrait"
+      class="portrait-canvas"
+      aria-label="Bayer 4x4 monochrome halftone portrait of Danial Amin"
+    ></canvas>
+    <div class="id-meta">
+      <p><strong>Venues:</strong> CHI · IJHCS · CUI · NordiCHI · TFSC · IEEE AICCSA</p>
+      <p><strong>Co-authors:</strong> {coauthors.size} researchers across HCI &amp; AI</p>
+      {langs.length > 0 && <p><strong>Languages:</strong> {langs.join(' · ')}</p>}
+    </div>
+  </div>
+
+  <!-- ZONE 2: POSTDOC / ASSISTANT PROFESSOR RESEARCH AGENDA -->
+  <div class="zone zone-agenda">
+    <span class="xh-top" aria-hidden="true">+</span>
+    <div class="z-label">
+      <span>01 / RESEARCH AGENDA — POSTDOC &amp; FACULTY DOSSIER</span>
+      <span>3 PILLARS</span>
+    </div>
+
+    <h2 class="agenda-title">
+      Measuring how generative models represent populations, evaluate reliably, and serve vulnerable groups safely.
+    </h2>
+
+    <p class="agenda-intro">
+      {site.doctorate.role} at <a href={site.doctorate.groupUrl} rel="noopener" target="_blank">{site.doctorate.affiliation} ({site.doctorate.group})</a>,
+      supervised by <a href={site.doctorate.supervisorUrl} rel="noopener" target="_blank">{site.doctorate.supervisor}</a>,
+      and {site.post.role} at <strong>{site.post.org}</strong>—building safe AI tools for youth mental and social wellbeing with 15+ Nordic and European NGOs.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="p-code">P1</span>
+        <div>
+          <strong>Synthetic Personas &amp; Representation</strong> —
+          <span>Auditing demographic flattening, stereotype leakage, and framing bias when LLMs aggregate populations into archetypes (IJHCS, CHI '26, NordiCHI '26).</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="p-code">P2</span>
+        <div>
+          <strong>Repeated-Sampling Evaluation</strong> —
+          <span>Replacing brittle single-run LLM leaderboards with variance-aware practitioner benchmarks (<a href={site.isotanta} rel="noopener" target="_blank">Isotanta</a>, arXiv:2609.23201, TFSC Vol. 234).</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <span class="p-code">P3</span>
+        <div>
+          <strong>Safe AI for High-Stakes Contexts</strong> —
+          <span>Translating fairness and reliability audits into deployed youth-wellbeing systems with 15+ partner NGOs across Finland, Sweden, Switzerland, and Estonia.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-main" href={site.cv} download>CV (PDF)</a>
+      <button type="button" class="btn-sub" id="exportAllBib">Export BibTeX ({tally.total})</button>
+      <a class="btn-sub" href={site.isotanta} rel="noopener" target="_blank">Isotanta ↗</a>
+      <a class="btn-sub" href={`mailto:${site.email}`}>Contact</a>
+    </div>
+  </div>
+
+  <!-- ZONE 3: CLICKABLE CORPUS MATRIX (1 BLOCK = 1 REAL PAPER) -->
+  <div class="zone zone-matrix">
+    <div class="z-label">
+      <span>02 / CORPUS MATRIX (1 BLOCK = 1 WORK)</span>
+      <strong>N = {tally.total}</strong>
+    </div>
+
+    <div class="matrix-grid" role="group" aria-label="Publications corpus matrix by year">
+      {
+        matrixRows.map((row) => (
+          <div class="m-row">
+            <span class="m-yr">{row.year}</span>
+            <div class="m-cells">
+              {row.items.map((paper) => {
+                const kind = isPreprint(paper)
+                  ? 'preprint'
+                  : paper.underReview
+                    ? 'review'
+                    : 'published';
+                const href =
+                  paper.doi
+                    ? `https://doi.org/${paper.doi}`
+                    : paper.links?.[0]?.href || `/publications#${paper.key}`;
+                return (
+                  <button
+                    type="button"
+                    class:list={[
+                      'm-cell',
+                      kind === 'published' && 'c-pub',
+                      kind === 'preprint' && 'c-pre',
+                      kind === 'review' && 'c-rev',
+                      paper.key === defaultPaper?.key && 'is-active',
+                    ]}
+                    title={`${paper.year} — ${paper.title}`}
+                    aria-label={`${paper.year}, ${paper.status}: ${paper.title}`}
+                    data-m-title={paper.title}
+                    data-m-year={String(paper.year ?? '')}
+                    data-m-venue={venueOf(paper) || 'Under peer review'}
+                    data-m-status={paper.status}
+                    data-m-authors={paper.authors.join(', ')}
+                    data-m-href={href}
+                    data-m-key={paper.key}
+                  />
+                );
+              })}
+            </div>
+            <span class="m-cnt">{String(row.items.length).padStart(2, '0')}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="matrix-legend">
+      <span><i class="c-pub"></i> Peer-Reviewed ({tally.landed})</span>
+      <span><i class="c-pre"></i> Preprint ({tally.preprints})</span>
+      <span><i class="c-rev"></i> In Review ({tally.inReview})</span>
+    </div>
+
+    {
+      defaultPaper && (
+        <div class="matrix-readout" id="matrixReadout" aria-live="polite">
+          <div class="mr-head">
+            <strong id="mrMeta">
+              {defaultPaper.year} · {venueOf(defaultPaper) || 'Under review'} · {defaultPaper.status}
+            </strong>
+            <a
+              id="mrLink"
+              href={
+                defaultPaper.doi
+                  ? `https://doi.org/${defaultPaper.doi}`
+                  : defaultPaper.links?.[0]?.href || '/publications'
+              }
+              rel="noopener"
+              target="_blank"
+            >
+              Open ↗
+            </a>
+          </div>
+          <p class="mr-title" id="mrTitle">{defaultPaper.title}</p>
+          <p class="mr-authors" id="mrAuthors">{defaultPaper.authors.join(', ')}</p>
+        </div>
+      )
+    }
+  </div>
+
+  <script type="text/plain" id="allBibtexPayload" set:html={allBibtex} />
+</section>
+
+<style>
+  .deck {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr) 390px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+
+  .zone {
+    position: relative;
+    padding: 1.55rem 1.65rem;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zone:first-child {
+    padding-left: 0;
+  }
+
+  .zone:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .xh-top {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    font-family: var(--type);
+    font-size: 11px;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 0 2px;
+    user-select: none;
+  }
+
+  .z-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: var(--type);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+
+  .z-label strong {
+    color: var(--mark);
+    font-weight: 500;
+  }
+
+  .portrait-canvas {
+    width: 222px;
+    height: 248px;
+    display: block;
+    margin: 0 auto 0.9rem;
+  }
+
+  .id-meta {
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+    font-family: var(--type);
+    font-size: 0.67rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .id-meta p {
+    margin: 0 0 0.25rem;
+  }
+
+  .id-meta p:last-child {
+    margin-bottom: 0;
+  }
+
+  .id-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .agenda-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-size: clamp(1.32rem, 2vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+  }
+
+  .agenda-intro {
+    margin: 0 0 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  .agenda-intro a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .agenda-intro a:hover {
+    color: var(--mark);
+    border-bottom-color: var(--mark);
+  }
+
+  .pillars {
+    border-top: 1px solid var(--rule);
+    margin-bottom: 1.2rem;
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.65rem;
+    padding: 0.58rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .p-code {
+    font-family: var(--type);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--mark);
+    padding-top: 0.1rem;
+  }
+
+  .pillar strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .pillar span {
+    color: var(--ink-soft);
+  }
+
+  .pillar a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--mark);
+  }
+
+  .cta-row {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* Corpus Matrix */
+  .matrix-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .m-row {
+    display: grid;
+    grid-template-columns: 2.8rem 1fr 1.6rem;
+    align-items: start;
+    gap: 0.65rem;
+    font-family: var(--type);
+    font-size: 0.7rem;
+  }
+
+  .m-yr {
+    color: var(--ink-soft);
+    padding-top: 1px;
+  }
+
+  .m-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .m-cell {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    transition: transform 110ms var(--ease), outline-color 110ms var(--ease);
+  }
+
+  .m-cell:hover,
+  .m-cell.is-active {
+    transform: scale(1.18);
+    outline: 1.5px solid var(--mark);
+    outline-offset: 1px;
+  }
+
+  .c-pub {
+    background: var(--ink);
+  }
+
+  .c-pre {
+    background: var(--mark);
+  }
+
+  .c-rev {
+    background: transparent;
+    border: 1px solid var(--ink) !important;
+  }
+
+  .m-cnt {
+    text-align: right;
+    color: var(--ink-faint);
+    padding-top: 1px;
+  }
+
+  .matrix-legend {
+    margin-top: 1.05rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    font-family: var(--type);
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+  }
+
+  .matrix-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .matrix-legend i {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+  }
+
+  .matrix-readout {
+    margin-top: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    background: var(--paper-deep);
+    border-left: 2px solid var(--mark);
+    font-family: var(--type);
+    font-size: 0.68rem;
+    line-height: 1.5;
+  }
+
+  .mr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .mr-head strong {
+    color: var(--mark);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .mr-head a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+
+  .mr-title {
+    margin: 0 0 0.25rem;
+    font-family: var(--body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .mr-authors {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.66rem;
+  }
+
+  @media (max-width: 1120px) {
+    .deck {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .zone-matrix {
+      grid-column: 1 / -1;
+      border-right: none;
+      border-top: 1px solid var(--rule);
+      padding-left: 0;
+    }
+    .zone-agenda {
+      border-right: none;
+      padding-right: 0;
+    }
+    .xh-top {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .deck {
+      grid-template-columns: 1fr;
+    }
+    .zone {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 1.4rem 0;
+    }
+    .zone:last-child {
+      border-bottom: none;
+    }
+  }
+</style>
+
+<script>
+  const BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+
+  // 1. Live Bayer-dithered portrait from /prof_pic.jpg (unboxed, follows Light/Dark stock)
+  const portraitCanvas = document.getElementById('acadPortrait') as HTMLCanvasElement | null;
+  let portraitImg: HTMLImageElement | null = null;
+
+  function renderPortrait() {
+    if (!portraitCanvas || !portraitImg) return;
+    const rect = portraitCanvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    portraitCanvas.width = Math.round(w * dpr);
+    portraitCanvas.height = Math.round(h * dpr);
+    const ctx = portraitCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const sampleW = 86;
+    const sampleH = Math.round(sampleW * (h / w));
+    const off = document.createElement('canvas');
+    off.width = sampleW;
+    off.height = sampleH;
+    const octx = off.getContext('2d');
+    if (!octx) return;
+
+    const s = Math.min(portraitImg.width, portraitImg.height);
+    const sx = portraitImg.width * 0.08;
+    const sy = portraitImg.height * 0.05;
+    const sw = s * 0.85;
+    const sh = sw * (sampleH / sampleW);
+    octx.drawImage(
+      portraitImg,
+      sx,
+      sy,
+      sw,
+      Math.min(sh, portraitImg.height - sy),
+      0,
+      0,
+      sampleW,
+      sampleH,
+    );
+
+    const data = octx.getImageData(0, 0, sampleW, sampleH).data;
+    const bgR = data[0];
+    const bgG = data[1];
+    const bgB = data[2];
+    const isBg = new Uint8Array(sampleW * sampleH);
+    const q = new Int32Array(sampleW * sampleH);
+    let head = 0;
+    let tail = 0;
+
+    const seed = (x: number, y: number) => {
+      const idx = y * sampleW + x;
+      if (isBg[idx]) return;
+      const p = idx * 4;
+      if (Math.hypot(data[p] - bgR, data[p + 1] - bgG, data[p + 2] - bgB) < 22) {
+        isBg[idx] = 1;
+        q[tail++] = idx;
+      }
+    };
+
+    for (let x = 0; x < sampleW; x++) {
+      seed(x, 0);
+      seed(x, 1);
+    }
+    for (let y = 0; y < Math.floor(sampleH * 0.78); y++) {
+      seed(0, y);
+      seed(sampleW - 1, y);
+    }
+
+    while (head < tail) {
+      const cur = q[head++];
+      const cx = cur % sampleW;
+      const cy = (cur / sampleW) | 0;
+      for (const [nx, ny] of [
+        [cx - 1, cy],
+        [cx + 1, cy],
+        [cx, cy - 1],
+        [cx, cy + 1],
+      ]) {
+        if (nx < 0 || ny < 0 || nx >= sampleW || ny >= sampleH) continue;
+        const nidx = ny * sampleW + nx;
+        if (isBg[nidx]) continue;
+        const p = nidx * 4;
+        if (Math.hypot(data[p] - bgR, data[p + 1] - bgG, data[p + 2] - bgB) < 14) {
+          isBg[nidx] = 1;
+          q[tail++] = nidx;
+        }
+      }
+    }
+
+    const isDark = document.documentElement.getAttribute('data-stock') === 'black';
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = isDark ? '#ECECE6' : '#111110';
+    const cw = w / sampleW;
+    const ch = h / sampleH;
+
+    for (let y = 0; y < sampleH; y++) {
+      const bf = y > sampleH * 0.88 ? 1 - (y - sampleH * 0.88) / (sampleH * 0.12) : 1;
+      for (let x = 0; x < sampleW; x++) {
+        const idx = y * sampleW + x;
+        if (isBg[idx]) continue;
+        const p = idx * 4;
+        const luma = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
+        const b = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+        if (!isDark) {
+          const d = Math.pow(Math.max(0, Math.min(1, (1 - luma - 0.04) / 0.88)), 0.92) * bf;
+          if (d > b * 0.92 + 0.05) {
+            ctx.fillRect(x * cw + 0.25, y * ch + 0.25, cw - 0.5, ch - 0.5);
+          }
+        } else {
+          const lum = Math.pow(Math.max(0, Math.min(1, (luma - 0.08) / 0.86)), 0.95) * bf;
+          const dark = 1 - luma;
+          const val = Math.max(lum * 0.96, dark > 0.72 ? 0.18 * bf : 0);
+          if (val > b * 0.95 + 0.04) {
+            ctx.fillRect(x * cw + 0.2, y * ch + 0.2, cw - 0.4, ch - 0.4);
+          }
+        }
+      }
+    }
+  }
+
+  if (portraitCanvas) {
+    const img = new Image();
+    img.onload = () => {
+      portraitImg = img;
+      renderPortrait();
+    };
+    img.src = '/prof_pic.jpg';
+    document.addEventListener('acad:stock-change', renderPortrait);
+  }
+
+  // 2. Interactive Corpus Matrix readout
+  const cells = Array.from(document.querySelectorAll<HTMLButtonElement>('.m-cell'));
+  const mrMeta = document.getElementById('mrMeta');
+  const mrTitle = document.getElementById('mrTitle');
+  const mrAuthors = document.getElementById('mrAuthors');
+  const mrLink = document.getElementById('mrLink') as HTMLAnchorElement | null;
+
+  function focusCell(btn: HTMLButtonElement) {
+    cells.forEach((c) => c.classList.toggle('is-active', c === btn));
+    const yr = btn.dataset.mYear || '';
+    const venue = btn.dataset.mVenue || '';
+    const status = btn.dataset.mStatus || '';
+    if (mrMeta) mrMeta.textContent = `${yr} · ${venue} · ${status}`;
+    if (mrTitle) mrTitle.textContent = btn.dataset.mTitle || '';
+    if (mrAuthors) mrAuthors.textContent = btn.dataset.mAuthors || '';
+    if (mrLink && btn.dataset.mHref) {
+      mrLink.href = btn.dataset.mHref;
+      const isExt = /^https?:/.test(btn.dataset.mHref);
+      mrLink.target = isExt ? '_blank' : '_self';
+      mrLink.textContent = isExt ? 'Open ↗' : 'View in list ↓';
+    }
+  }
+
+  cells.forEach((btn) => {
+    btn.addEventListener('mouseenter', () => focusCell(btn));
+    btn.addEventListener('focus', () => focusCell(btn));
+    btn.addEventListener('click', () => {
+      focusCell(btn);
+      const key = btn.dataset.mKey;
+      const targetRow = key ? document.querySelector<HTMLElement>(`.pub[data-key="${key}"]`) : null;
+      if (targetRow) {
+        targetRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetRow.classList.add('is-hit');
+        window.setTimeout(() => targetRow.classList.remove('is-hit'), 2200);
+      }
+    });
+  });
+
+  // 3. One-click full BibTeX export
+  const exportBtn = document.getElementById('exportAllBib');
+  const payload = document.getElementById('allBibtexPayload');
+  exportBtn?.addEventListener('click', () => {
+    if (!payload?.textContent) return;
+    const blob = new Blob([payload.textContent.trim() + '\n'], { type: 'application/x-bibtex;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'danial-amin-publications.bib';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+</script>

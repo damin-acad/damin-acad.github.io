@@ -1,21 +1,9 @@
 ---
-/**
- * The CV page.
- *
- * The al-folio site had one at /cv/ for two years. The new site had only a PDF
- * download, so every old bookmark — and the address printed in the LaTeX CV's
- * own header — answered 404 the moment the domain moved across.
- *
- * It renders from _legacy/_data/cv.yml, the same file the old page read and the
- * same file the homepage takes Education, Service and Awards from, so the two
- * cannot disagree. The PDF stays the thing you hand to someone; this is the
- * thing a search engine and a programme chair can read without downloading
- * anything.
- */
 import Base from '../layouts/Base.astro';
 import Record from '../components/Record.astro';
 import cv from '../data/cv.json';
 import site from '../data/site.json';
+import { tally } from '../lib/publications';
 
 type Section = { title: string; type?: string; contents?: any };
 const sections = cv as Section[];
@@ -23,30 +11,34 @@ const find = (title: string) => sections.find((s) => s.title === title)?.content
 
 type Post = { title: string; institution: string; year: string; description?: string[] };
 const experience = find('Experience') as Post[];
-const summary = (find('Profile Summary') as string[]) ?? [];
+const rawSummary = find('Profile Summary');
+const summaryText =
+  typeof rawSummary === 'string'
+    ? rawSummary
+    : Array.isArray(rawSummary) && typeof rawSummary[0] === 'string'
+      ? rawSummary[0]
+      : '';
 ---
 
 <Base
-  title="cv"
-  description={`${site.post.role} at the ${site.post.org}, ${site.post.parent}, and ${site.doctorate.role.toLowerCase()} at the ${site.doctorate.affiliation}.`}
+  title="CV"
+  description={`${site.doctorate.role} at ${site.doctorate.affiliation} (${site.doctorate.group}) and ${site.post.role} at ${site.post.org}.`}
 >
   <section class="section" data-set>
-    <p class="section-tab">Curriculum vitae</p>
-    <h1 class="page-title">CV</h1>
+    <p class="section-tab">Curriculum Vitae — {site.market.cycle} Academic Market</p>
+    <h1 class="page-title">Curriculum Vitae</h1>
     <p class="page-lede">
-      {site.post.role} at the {site.post.org}, {site.post.parent} · {site.doctorate.role} at the
-      {' '}{site.doctorate.affiliation}, in {site.doctorate.group}.
-      {' '}<a href={site.cv} download>Download the PDF ↓</a>
+      {site.doctorate.role} at {site.doctorate.affiliation} ({site.doctorate.group}) · {site.post.role} at {site.post.org}, {site.post.parent}.
+      {' '}<a href={site.cv} download>Download PDF ↓</a>
     </p>
-    {
-      typeof summary[0] === 'string' && (
-        <p class="cv-summary">{summary[0]}</p>
-      )
-    }
+    {summaryText && <p class="cv-summary">{summaryText}</p>}
   </section>
 
   <section class="section" data-set>
-    <div class="section-head"><h2 class="section-title">Experience</h2></div>
+    <div class="section-head">
+      <h2 class="section-title">01 / Experience</h2>
+      <span class="section-count">Research &amp; Applied AI Leadership</span>
+    </div>
     <ul class="cv-posts">
       {
         experience.map((p) => (
@@ -58,7 +50,9 @@ const summary = (find('Profile Summary') as string[]) ?? [];
             </p>
             {p.description?.length ? (
               <ul class="cv-post-did">
-                {p.description.map((d) => <li>{d}</li>)}
+                {p.description.map((d) => (
+                  <li>{d}</li>
+                ))}
               </ul>
             ) : null}
           </li>
@@ -68,34 +62,40 @@ const summary = (find('Profile Summary') as string[]) ?? [];
   </section>
 
   <section class="section" data-set>
-    <div class="section-head"><h2 class="section-title">Education, service and awards</h2></div>
+    <div class="section-head">
+      <h2 class="section-title">02 / Education, Service &amp; Awards</h2>
+      <span class="section-count">Synced from cv.yml</span>
+    </div>
     <Record />
   </section>
 
   <section class="section" data-set>
-    <div class="section-head"><h2 class="section-title">Publications</h2></div>
+    <div class="section-head">
+      <h2 class="section-title">03 / Publications</h2>
+      <span class="section-count">{tally.landed} peer-reviewed · {tally.preprints} preprints · {tally.inReview} in review</span>
+    </div>
     <p class="page-lede">
-      The record, with BibTeX on every entry, is on <a href="/publications">the publications page</a>.
+      The complete record with inline BibTeX on every entry is on <a href="/publications">the publications page →</a>.
     </p>
   </section>
 </Base>
 
 <style>
   .cv-summary {
-    max-width: 62ch;
-    margin: 0.8rem 0 0;
+    max-width: 68ch;
+    margin: 1rem 0 0;
     line-height: 1.65;
+    color: var(--ink-soft);
   }
 
   .cv-posts {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1.5px solid var(--ink);
   }
 
   .cv-post {
-    padding: 0.85rem 0;
+    padding: 0.95rem 0;
     border-bottom: 1px solid var(--rule);
   }
 
@@ -103,32 +103,37 @@ const summary = (find('Profile Summary') as string[]) ?? [];
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 0.7rem;
+    gap: 0.15rem 0.85rem;
     margin: 0;
   }
 
-  .cv-post-where {
-    color: var(--ink-faint);
+  .cv-post-head strong {
+    font-weight: 500;
+    color: var(--ink);
   }
 
-  /* the date sits at the end of the line on wide screens and wraps under on narrow */
+  .cv-post-where {
+    color: var(--ink-soft);
+  }
+
   .cv-post-year {
     margin-left: auto;
     font-family: var(--type);
-    font-size: 0.66rem;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
     color: var(--ink-faint);
     white-space: nowrap;
   }
 
   .cv-post-did {
-    margin: 0.4rem 0 0;
+    margin: 0.45rem 0 0;
     padding-left: 1.1rem;
     color: var(--ink-soft);
+    font-size: 0.9rem;
   }
 
   .cv-post-did li {
-    margin-top: 0.2rem;
-    line-height: 1.5;
+    margin-top: 0.25rem;
+    line-height: 1.52;
   }
 </style>

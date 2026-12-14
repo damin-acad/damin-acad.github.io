@@ -1,5 +1,5 @@
 ---
-import { publications as pubs, selected as selectedPubs, venueOf, badgeOf } from '../lib/publications';
+import { publications as pubs, selected as selectedPubs, preprints, venueOf, badgeOf, isPreprint } from '../lib/publications';
 import site from '../data/site.json';
 import Plate from './Plate.astro';
 
@@ -87,6 +87,9 @@ let n = 0;
         <button type="button" data-f="selected" aria-pressed="false">
           selected {selectedPubs.length}
         </button>
+        <button type="button" data-f="preprint" aria-pressed="false">
+          preprints {preprints.length}
+        </button>
         <button type="button" data-f="doi" aria-pressed="false">
           with doi {pubs.filter((p) => p.doi).length}
         </button>
@@ -115,11 +118,13 @@ let n = 0;
                 .toLowerCase();
               return (
                 <li
+                  id={p.key}
                   class:list={['pub', p.selected && 'is-selected']}
                   data-key={p.key}
                   data-type={p.type}
                   data-year={p.year}
                   data-selected={p.selected ? 'true' : 'false'}
+                  data-preprint={isPreprint(p) ? 'true' : 'false'}
                   data-doi={p.doi ? 'true' : 'false'}
                   data-search={search}
                 >
@@ -217,9 +222,11 @@ let n = 0;
           kind === 'all' ||
           (kind === 'selected'
             ? r.dataset.selected === 'true'
-            : kind === 'doi'
-              ? r.dataset.doi === 'true'
-              : r.dataset.type === kind);
+            : kind === 'preprint'
+              ? r.dataset.preprint === 'true'
+              : kind === 'doi'
+                ? r.dataset.doi === 'true'
+                : r.dataset.type === kind);
         const okYear = year === 'all' || r.dataset.year === year;
         const okText = !needle || (r.dataset.search ?? '').includes(needle);
         const show = okKind && okYear && okText;

@@ -91,11 +91,12 @@
 - title: Experience
   type: time_table
   contents:
-    - title: Head of AI and Data
-      institution: Stealth GenAI Impact Lab, Illusian Ventures
-      year: 2026 - Present
+    - title: Director (GenAI and Data)
+      institution: Otherkind, Helsinki
+      year: May 2026 - Present
       description:
-        - Leading the generative AI evaluation framework to assess the impact of generative AI on society
+        - Leading GenAI and data engineering at Otherkind, a nonprofit AI lab developing safe AI tools for young people's mental and social wellbeing with 15+ youth NGOs across Finland, Sweden, Switzerland, and Estonia
+        - Designing rigorous evaluation frameworks to audit safety, reliability, and representation in deployed generative AI systems
     - title: Senior Data Scientist
       institution: ENI Plenitude
       year: 2025 - 2026

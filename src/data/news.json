@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-11-04",
+    "text": "Presented at <em>IEEE AICCSA 2026</em> on benchmarking three LLMs across 29 customer datasets and 783 runs to test whether models can estimate how many personas represent an underlying population (<a href=\"https://www.linkedin.com/posts/danialamin_aiccsa-paper-slides-activity-7523652497454915584-fXDU\" target=\"_blank\" rel=\"noopener\">slides &amp; summary</a>).",
+    "file": "announcement_10.md"
+  },
+  {
+    "date": "2026-11-02",
+    "text": "Released our new preprint <em>LLMs Cannot Be Neutral: Gender Sensitivity Across Candidates, Evaluators, and Models</em> with Joni Salminen and Jim Jansen, examining 30,720 candidate-evaluation judgments (<a href=\"https://arxiv.org/abs/2611.02692\" target=\"_blank\" rel=\"noopener\">arXiv:2611.02692</a>).",
+    "file": "announcement_9.md"
+  },
+  {
+    "date": "2026-10-07",
+    "text": "Our study assessing inter-rater agreement among frontier LLM judges (GPT-4o, Claude 3 Sonnet, Gemini 1.5 Pro) as persona evaluators across educational risk contexts is now published in <em>Technological Forecasting &amp; Social Change</em> (Vol. 234).",
+    "file": "announcement_8.md"
+  },
+  {
+    "date": "2026-09-21",
+    "text": "Launched <a href=\"https://www.isotanta.com\" target=\"_blank\" rel=\"noopener\">Isotanta</a>, an open-source crowdsourced LLM benchmark built on practitioner questions and repeated random sampling, alongside our preprint <em>Do Not Trust the Benchmark</em> (<a href=\"https://arxiv.org/abs/2609.23201\" target=\"_blank\" rel=\"noopener\">arXiv:2609.23201</a>).",
+    "file": "announcement_7.md"
+  },
+  {
     "date": "2026-04-15",
     "text": "I presented my first CHI paper today. In a session led by Google design head and surrounded by people from MIT, Stanford, INRIA, and University of Washington, doing this great work on the fundamentals of design methods and frameworks for HCI community. <a href='https://www.linkedin.com/posts/danialamin_chi2026-hci-generativeai-activity-7450452544876822528-TkHq' target=blank>read here</a>",
     "file": "announcement_6.md"

@@ -1,9 +1,9 @@
 {
   "name": "Danial Amin",
   "post": {
-    "role": "Head of AI and Data",
-    "org": "Stealth GenAI Impact Lab",
-    "parent": "Illusian Ventures"
+    "role": "Director (GenAI and Data)",
+    "org": "Otherkind",
+    "parent": "Helsinki"
   },
   "doctorate": {
     "role": "Doctoral researcher",
@@ -13,21 +13,28 @@
     "supervisor": "Dr. Joni Salminen",
     "supervisorUrl": "https://jonisalminen.com/"
   },
+  "market": {
+    "active": true,
+    "cycle": "2026–27",
+    "headline": "Open to Postdoctoral Fellowship & Assistant Professor positions in HCI, AI Evaluation, and Responsible AI."
+  },
   "location": "Espoo, Finland",
   "email": "writetodanialamin@gmail.com",
   "portfolio": "https://danialamin.com",
   "writing": "https://danialamin.com/writing",
+  "isotanta": "https://www.isotanta.com",
   "interests": [
+    "Synthetic personas & representation",
+    "Repeated-sampling LLM evaluation",
     "Fairness in generative AI",
     "Human-computer interaction",
-    "User representation",
-    "GenAI personas",
-    "Personas for social good",
-    "Global South"
+    "Safe AI for vulnerable populations",
+    "Global South representation"
   ],
   "socials": {
     "scholar": "https://scholar.google.com/citations?user=anC0OlUAAAAJ",
     "orcid": "https://orcid.org/0009-0000-7597-2267",
+    "orcidId": "0009-0000-7597-2267",
     "acm": "https://dl.acm.org/profile/99661566107",
     "researchgate": "https://www.researchgate.net/profile/Danial-Amin-6",
     "github": "https://github.com/danial-amin",

@@ -9,33 +9,37 @@ const years = [...new Set(pubs.map((p) => p.year))].filter(Boolean).sort();
 const withDoi = pubs.filter((p) => p.doi).length;
 ---
 
-<Base title="publications" description={`${tally.landed} published and ${tally.inReview} under-review works on generative AI, personas and user representation.`}>
+<Base
+  title="Publications"
+  description={`${tally.landed} peer-reviewed, ${tally.preprints} preprints, and ${tally.inReview} under-review works on generative AI, personas, and user representation.`}
+>
   <section class="section" data-set>
-    <p class="section-tab">Fig. 1 — record</p>
+    <p class="section-tab">Fig. 01 — Complete Record</p>
     <h1 class="page-title">Publications</h1>
     <p class="page-lede">
-      {tally.landed} published or accepted and {tally.inReview} under review, {years[0]}–{years[years.length - 1]},
-      generated from <code>papers.bib</code> — {withDoi} with a DOI, {coauthors.size} co-authors.
-      Every entry carries its BibTeX. Citation counts as of {generated}.
+      {tally.landed} peer-reviewed, {tally.preprints} arXiv preprints, and {tally.inReview} manuscripts under review ({years[0]}–{years[years.length - 1]}),
+      compiled from <code>papers.bib</code> — {withDoi} with a DOI, {coauthors.size} co-authors.
+      Every entry carries BibTeX. Record compiled {generated}.
     </p>
   </section>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">The shape of the record</h2>
+      <h2 class="section-title">01 / Semantic Map of the Corpus</h2>
+      <span class="section-count">Click a term to filter below</span>
     </div>
     <Projector />
   </section>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">All publications</h2>
+      <h2 class="section-title">02 / All Publications ({tally.total})</h2>
       <span class="section-count">
-        <a href={site.socials.scholar} rel="noopener" target="_blank">Scholar</a> ·
-        <a href={site.socials.orcid} rel="noopener" target="_blank">ORCID</a>
+        <a href={site.socials.scholar} rel="noopener" target="_blank">Scholar ↗</a> ·
+        <a href={site.socials.orcid} rel="noopener" target="_blank">ORCID ↗</a>
       </span>
     </div>
-        <p class="typed" id="pub-note" hidden></p>
+    <p class="typed" id="pub-note" hidden></p>
     <PublicationList showFilters />
   </section>
 </Base>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-20",
+  "generated": "2026-12-14",
   "entries": [
     {
       "key": "tu2027avatar_realism",
@@ -31,6 +31,29 @@
       "scholarId": "",
       "links": [],
       "raw": "@inproceedings{tu2027avatar_realism,\n  title = {``Thanks for the Tour, Professor!'': How Do Avatar Realism and Spatial Immersion Affect Users' Experience of a Virtual Lab Tour?},\n  citations = {0},\n  author = {Tu, Xinyi and Biondani, Francesco and Amin, Danial and Fabillar, Angelica and Xuan, Thi Thu Trang and Adeel, Huma Bano and Tervola, Sonja M.H. and Berlingeri, Carlo and Fummi, Franco and Salminen, Joni and Jansen, Bernard J.},\n  year = {2027},\n  note = {In review}\n}"
+    },
+    {
+      "key": "amin2026llm_judges",
+      "type": "article",
+      "title": "Assessing Inter-Rater Agreement Among Large Language Model Judges: Evidence from Persona Evaluation Across Educational Risk Contexts",
+      "authors": [
+        "Danial Amin",
+        "Joni Salminen",
+        "Bernard J. Jansen"
+      ],
+      "venue": "Technological Forecasting and Social Change (Vol. 234)",
+      "abbr": "TFSC",
+      "year": 2027,
+      "status": "Published",
+      "state": "Published",
+      "form": "",
+      "underReview": false,
+      "doi": "",
+      "citations": 0,
+      "selected": 4,
+      "scholarId": "",
+      "links": [],
+      "raw": "@article{amin2026llm_judges,\n  title = {Assessing Inter-Rater Agreement Among Large Language Model Judges: Evidence from Persona Evaluation Across Educational Risk Contexts},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  journal = {Technological Forecasting and Social Change (Vol. 234)},\n  year = {2027},\n  note = {Published},\n  abbr = {TFSC},\n  selected = {4}\n}"
     },
     {
       "key": "amin2027moderator_nudges",
@@ -396,29 +419,6 @@
       "raw": "@article{salminen2025aipersonas,\n  title = {AI Representing Personas Representing User Groups: Applying the Agency Theory to Examine Interaction Challenges of Conversational Personas as Decision-Making Tools},\n  citations = {1},\n  author = {Salminen, Joni and Jung, Soon-gyo and Kaate, Ilkka and Xuan, Thi Thu Trang and Azem, Jinan Y. and Aldous, Kholoud and Amin, Danial and Jansen, Bernard J.},\n  journal = {Decision Support Systems},\n  year = {2026},\n  note = {Published},\n  abbr = {DSS'2026},\n  selected = {5},\n  doi = {10.1016/j.dss.2026.114633},\n  html = {https://doi.org/10.1016/j.dss.2026.114633}\n}"
     },
     {
-      "key": "amin2026llm_judges",
-      "type": "article",
-      "title": "Assessing Inter-Rater Agreement Among Large Language Model Judges: Evidence from Persona Evaluation Across Educational Risk Contexts",
-      "authors": [
-        "Danial Amin",
-        "Joni Salminen",
-        "Bernard J. Jansen"
-      ],
-      "venue": "Technological Forecasting and Social Change",
-      "abbr": "TFSC",
-      "year": 2026,
-      "status": "Accepted",
-      "state": "Accepted",
-      "form": "",
-      "underReview": false,
-      "doi": "",
-      "citations": 0,
-      "selected": 0,
-      "scholarId": "",
-      "links": [],
-      "raw": "@article{amin2026llm_judges,\n  title = {Assessing Inter-Rater Agreement Among Large Language Model Judges: Evidence from Persona Evaluation Across Educational Risk Contexts},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  journal = {Technological Forecasting and Social Change},\n  year = {2026},\n  note = {Accepted},\n  abbr = {TFSC},\n  selected = {false}\n}"
-    },
-    {
       "key": "amin2025generative_review",
       "type": "inproceedings",
       "title": "Creating and Evaluating Personas Using Generative AI: A Scoping Review of 81 Articles",
@@ -471,6 +471,61 @@
       "scholarId": "",
       "links": [],
       "raw": "@inproceedings{amin2025data_personas,\n  title = {Do LLMs Know How Many Personas to Generate? A Benchmarking Study in Customer Segmentation},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  booktitle = {ACS/IEEE International Conference on Computer Systems and Applications'2026},\n  year = {2026},\n  note = {Accepted},\n  abbr = {AICCSA'2026},\n  selected = {false}\n}"
+    },
+    {
+      "key": "amin2026do_not_trust_benchmark",
+      "type": "article",
+      "title": "Do Not Trust the Benchmark: Limitations of General LLM Rankings and a Case for Task-Specific Evaluation",
+      "authors": [
+        "Danial Amin",
+        "Joni Salminen",
+        "Bernard J. Jansen"
+      ],
+      "venue": "arXiv preprint arXiv:2609.23201",
+      "abbr": "arXiv",
+      "year": 2026,
+      "status": "Preprint",
+      "state": "Preprint",
+      "form": "",
+      "underReview": false,
+      "doi": "10.48550/arXiv.2609.23201",
+      "citations": 0,
+      "selected": 2,
+      "scholarId": "",
+      "links": [
+        {
+          "label": "HTML",
+          "href": "https://arxiv.org/abs/2609.23201"
+        },
+        {
+          "label": "website",
+          "href": "https://www.isotanta.com"
+        }
+      ],
+      "raw": "@article{amin2026do_not_trust_benchmark,\n  title = {Do Not Trust the Benchmark: Limitations of General LLM Rankings and a Case for Task-Specific Evaluation},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  journal = {arXiv preprint arXiv:2609.23201},\n  year = {2026},\n  note = {Preprint},\n  abbr = {arXiv},\n  selected = {2},\n  arxiv = {2609.23201},\n  doi = {10.48550/arXiv.2609.23201},\n  website = {https://www.isotanta.com},\n  html = {https://arxiv.org/abs/2609.23201}\n}"
+    },
+    {
+      "key": "amin2026chi_ea_simulation",
+      "type": "inproceedings",
+      "title": "From Generation to Simulation: Responsible Use of AI Personas in Human-Centered Design and Research",
+      "authors": [
+        "Joni Salminen",
+        "Danial Amin",
+        "Bernard J. Jansen"
+      ],
+      "venue": "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '26)",
+      "abbr": "CHI",
+      "year": 2026,
+      "status": "Published, Extended Abstract",
+      "state": "Published",
+      "form": "Extended Abstract",
+      "underReview": false,
+      "doi": "",
+      "citations": 0,
+      "selected": 0,
+      "scholarId": "",
+      "links": [],
+      "raw": "@inproceedings{amin2026chi_ea_simulation,\n  title = {From Generation to Simulation: Responsible Use of AI Personas in Human-Centered Design and Research},\n  citations = {0},\n  author = {Salminen, Joni and Amin, Danial and Jansen, Bernard J.},\n  booktitle = {Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '26)},\n  year = {2026},\n  note = {Published, Extended Abstract},\n  abbr = {CHI'2026},\n  selected = {false}\n}"
     },
     {
       "key": "xuan2026priming",
@@ -552,6 +607,34 @@
       "raw": "@article{amin2025anthropomorphicmetadata,\n  title = {How Does Anthropomorphism Affect User Outcomes?: A Meta-Analysis of Conversational Agents},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Fabillar, Angelica and Sengün, Sercan and Jansen, Bernard J.},\n  year = {2026},\n  note = {In review},\n  selected = {false}\n}"
     },
     {
+      "key": "amin2026moltbook_agent_personas",
+      "type": "article",
+      "title": "How to Model AI Agents as Personas?: Applying the Persona Ecosystem Playground to 41,300 Posts on Moltbook for Behavioral Insights",
+      "authors": [
+        "Danial Amin",
+        "Joni Salminen",
+        "Bernard J. Jansen"
+      ],
+      "venue": "arXiv preprint arXiv:2603.03140",
+      "abbr": "arXiv",
+      "year": 2026,
+      "status": "Preprint",
+      "state": "Preprint",
+      "form": "",
+      "underReview": false,
+      "doi": "10.48550/arXiv.2603.03140",
+      "citations": 0,
+      "selected": 0,
+      "scholarId": "",
+      "links": [
+        {
+          "label": "HTML",
+          "href": "https://arxiv.org/abs/2603.03140"
+        }
+      ],
+      "raw": "@article{amin2026moltbook_agent_personas,\n  title = {How to Model AI Agents as Personas?: Applying the Persona Ecosystem Playground to 41,300 Posts on Moltbook for Behavioral Insights},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  journal = {arXiv preprint arXiv:2603.03140},\n  year = {2026},\n  note = {Preprint},\n  abbr = {arXiv},\n  selected = {false},\n  arxiv = {2603.03140},\n  doi = {10.48550/arXiv.2603.03140},\n  html = {https://arxiv.org/abs/2603.03140}\n}"
+    },
+    {
       "key": "amin2025pep",
       "type": "inproceedings",
       "title": "Introducing Persona Ecosystem Playground (PEP): Generating Behaviorally Grounded Personas from Think-Aloud Data Using LLMs with RAG",
@@ -600,6 +683,34 @@
       "raw": "@incollection{amin2024llm_personas,\n  title = {Large language models (LLMs) in human-computer interaction: Using LLM-generated personas to model everything from minority views to entire ecosystems},\n  citations = {2},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J. and Kaate, Ilkka and Akhtar, Waleed},\n  booktitle = {Artificial Intelligence \\& Large Language Models: A Scientific Perspective},\n  publisher = {CRC Press},\n  year = {2026},\n  note = {Published},\n  abbr = {CRC Press},\n  selected = {4},\n  doi = {10.1201/9781003492252-10},\n  html = {https://doi.org/10.1201/9781003492252-10}\n}"
     },
     {
+      "key": "amin2026llms_cannot_be_neutral",
+      "type": "article",
+      "title": "LLMs Cannot Be Neutral: Gender Sensitivity Across Candidates, Evaluators, and Models",
+      "authors": [
+        "Danial Amin",
+        "Joni Salminen",
+        "Bernard J. Jansen"
+      ],
+      "venue": "arXiv preprint arXiv:2611.02692",
+      "abbr": "arXiv",
+      "year": 2026,
+      "status": "Preprint",
+      "state": "Preprint",
+      "form": "",
+      "underReview": false,
+      "doi": "10.48550/arXiv.2611.02692",
+      "citations": 0,
+      "selected": 1,
+      "scholarId": "",
+      "links": [
+        {
+          "label": "HTML",
+          "href": "https://arxiv.org/abs/2611.02692"
+        }
+      ],
+      "raw": "@article{amin2026llms_cannot_be_neutral,\n  title = {LLMs Cannot Be Neutral: Gender Sensitivity Across Candidates, Evaluators, and Models},\n  citations = {0},\n  author = {Amin, Danial and Salminen, Joni and Jansen, Bernard J.},\n  journal = {arXiv preprint arXiv:2611.02692},\n  year = {2026},\n  note = {Preprint},\n  abbr = {arXiv},\n  selected = {1},\n  arxiv = {2611.02692},\n  doi = {10.48550/arXiv.2611.02692},\n  html = {https://arxiv.org/abs/2611.02692}\n}"
+    },
+    {
       "key": "salminen2026personabase",
       "type": "inproceedings",
       "title": "PersonaBase: A Formative Evaluation Study of Computational Resources for Data-Driven Personas",
@@ -636,8 +747,8 @@
       "venue": "Nordic Conference on Human-Computer Interaction (NordiCHI'26)",
       "abbr": "NordiCHI",
       "year": 2026,
-      "status": "Accepted",
-      "state": "Accepted",
+      "status": "Published",
+      "state": "Published",
       "form": "",
       "underReview": false,
       "doi": "",
@@ -645,7 +756,7 @@
       "selected": 0,
       "scholarId": "",
       "links": [],
-      "raw": "@inproceedings{salminen2026personabase_nordichi,\n  title = {PersonaBase: Computational Resources for Advancing the Research and Practice of Data-Driven Personas},\n  citations = {0},\n  author = {Salminen, Joni and Amin, Danial and Kaate, Ilkka and Jansen, Bernard J.},\n  booktitle = {Nordic Conference on Human-Computer Interaction (NordiCHI'26)},\n  year = {2026},\n  note = {Accepted},\n  abbr = {NordiCHI'2026},\n  selected = {false}\n}"
+      "raw": "@inproceedings{salminen2026personabase_nordichi,\n  title = {PersonaBase: Computational Resources for Advancing the Research and Practice of Data-Driven Personas},\n  citations = {0},\n  author = {Salminen, Joni and Amin, Danial and Kaate, Ilkka and Jansen, Bernard J.},\n  booktitle = {Nordic Conference on Human-Computer Interaction (NordiCHI'26)},\n  year = {2026},\n  note = {Published},\n  abbr = {NordiCHI'2026},\n  selected = {false}\n}"
     },
     {
       "key": "amin2025diversity_personas",
@@ -687,8 +798,8 @@
       "venue": "Nordic Conference on Human-Computer Interaction (NordiCHI'26)",
       "abbr": "NordiCHI",
       "year": 2026,
-      "status": "Accepted",
-      "state": "Accepted",
+      "status": "Published",
+      "state": "Published",
       "form": "",
       "underReview": false,
       "doi": "",
@@ -696,7 +807,7 @@
       "selected": 0,
       "scholarId": "",
       "links": [],
-      "raw": "@inproceedings{salminen2026persona_perception_scale,\n  title = {Reconceptualizing the Persona Perception Scale for Non-Human Personas: A Formative Validation Study},\n  citations = {0},\n  author = {Salminen, Joni and Nielsen, Lene and Ahmed, Farhan and Xuan, Thi Thu Trang and Patil, Rajat and Kaate, Ilkka and Amin, Danial and Jansen, Bernard J.},\n  booktitle = {Nordic Conference on Human-Computer Interaction (NordiCHI'26)},\n  year = {2026},\n  note = {Accepted},\n  abbr = {NordiCHI'2026},\n  selected = {false}\n}"
+      "raw": "@inproceedings{salminen2026persona_perception_scale,\n  title = {Reconceptualizing the Persona Perception Scale for Non-Human Personas: A Formative Validation Study},\n  citations = {0},\n  author = {Salminen, Joni and Nielsen, Lene and Ahmed, Farhan and Xuan, Thi Thu Trang and Patil, Rajat and Kaate, Ilkka and Amin, Danial and Jansen, Bernard J.},\n  booktitle = {Nordic Conference on Human-Computer Interaction (NordiCHI'26)},\n  year = {2026},\n  note = {Published},\n  abbr = {NordiCHI'2026},\n  selected = {false}\n}"
     },
     {
       "key": "amin2025prompts_personas_eval",

@@ -13,29 +13,28 @@ const withDoi = pubs.filter((p) => p.doi).length;
   title="Publications"
   description={`${tally.landed} peer-reviewed, ${tally.preprints} preprints, and ${tally.inReview} under-review works on generative AI, personas, and user representation.`}
 >
-  <section class="section" data-set>
-    <p class="section-tab">Fig. 01 — Complete Record</p>
+  <header class="page-head" data-set>
     <h1 class="page-title">Publications</h1>
     <p class="page-lede">
       {tally.landed} peer-reviewed, {tally.preprints} arXiv preprints, and {tally.inReview} manuscripts under review ({years[0]}–{years[years.length - 1]}),
       compiled from <code>papers.bib</code> — {withDoi} with a DOI, {coauthors.size} co-authors.
-      Every entry carries BibTeX. Record compiled {generated}.
+      Every entry carries inline BibTeX. Updated {generated}.
     </p>
-  </section>
+  </header>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">01 / Semantic Map of the Corpus</h2>
-      <span class="section-count">Click a term to filter below</span>
+      <h2 class="section-title">Corpus Term Map</h2>
+      <span class="section-count">Click any term to filter below</span>
     </div>
     <Projector />
   </section>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">02 / All Publications ({tally.total})</h2>
+      <h2 class="section-title">Complete Record ({tally.total})</h2>
       <span class="section-count">
-        <a href={site.socials.scholar} rel="noopener" target="_blank">Scholar ↗</a> ·
+        <a href={site.socials.scholar} rel="noopener" target="_blank">Scholar ↗</a> ·{' '}
         <a href={site.socials.orcid} rel="noopener" target="_blank">ORCID ↗</a>
       </span>
     </div>

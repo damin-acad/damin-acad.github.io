@@ -1,0 +1,778 @@
+---
+import site from '../data/site.json';
+import { tally } from '../lib/publications';
+---
+
+<section class="ss-hero" data-mode="sourced" id="hero">
+  <div class="ss-top">
+    <h1 class="ss-name">{site.name}</h1>
+    <div class="ss-switch" role="tablist" aria-label="View sourced record or simulated LLM persona">
+      <button
+        type="button"
+        role="tab"
+        id="tab-sourced"
+        aria-selected="true"
+        aria-controls="panel-sourced"
+        data-set-mode="sourced"
+      >
+        Sourced (Danial)
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-simulated"
+        aria-selected="false"
+        aria-controls="panel-simulated"
+        data-set-mode="simulated"
+      >
+        Simulated (LLM Persona)
+      </button>
+    </div>
+  </div>
+
+  <div class="ss-grid">
+    <div class="ss-copy">
+      <!-- SOURCED PANEL (Default, serious, human) -->
+      <div id="panel-sourced" role="tabpanel" aria-labelledby="tab-sourced">
+        <p>
+          I am {site.post.role} at {site.post.org} in {site.post.parent}, where I build the kind of generative AI
+          system I spend my papers criticising. That order matters — it is a useful place to argue from.
+        </p>
+        <p>
+          Alongside that I am a {site.doctorate.role.toLowerCase()} at the{' '}
+          <a href={site.doctorate.groupUrl} rel="noopener" target="_blank">{site.doctorate.affiliation}</a>
+          {' '}({site.doctorate.group}), supervised by{' '}
+          <a href={site.doctorate.supervisorUrl} rel="noopener" target="_blank">{site.doctorate.supervisor}</a>.
+          My work asks whether generative AI can represent people fairly — how synthetic personas flatten the
+          populations they claim to describe, and why single-run LLM benchmarks fail under repeated sampling.
+        </p>
+
+        <details class="ss-more">
+          <summary>Longer version</summary>
+          <p>
+            Before the lab I built GenAI tools for designers at Samsung Design Innovation Center, and before that AI
+            systems in engineering domains across Pakistan, the USA, MENA, and Ireland. I came to research through
+            practice rather than the other way round.
+          </p>
+          <p>
+            I have also run space education and popularisation in Pakistan through Space Technology Education and
+            Popularization — World Space Week (2014–2022), Space Summer School (2017–2022), and Space Camps — and
+            volunteer with the{' '}
+            <a href="https://ncgsa.org.pk/" rel="noopener" target="_blank">
+              National Center of GIS &amp; Space Applications
+            </a>. Four languages, some poetry and dark prose, otherwise mostly overthinking or cooking.
+          </p>
+        </details>
+
+        {
+          site.market?.active && (
+            <p class="ss-market">
+              <strong>{site.market.cycle} Academic Market:</strong> {site.market.headline}
+            </p>
+          )
+        }
+
+        <div class="ss-links">
+          <a href={site.cv} download>CV (PDF)</a>
+          <a href={site.socials.scholar} rel="noopener" target="_blank">Google Scholar</a>
+          <a href={site.socials.orcid} rel="noopener" target="_blank">ORCID</a>
+          <a href={site.socials.acm} rel="noopener" target="_blank">ACM DL</a>
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href="/publications">BibTeX ({tally.total})</a>
+        </div>
+      </div>
+
+      <!-- SIMULATED PANEL (1-click demonstration of thesis) -->
+      <div id="panel-simulated" role="tabpanel" aria-labelledby="tab-simulated" hidden>
+        <p class="ss-sim-prose">
+          Danial is a{' '}
+          <span class="ss-strike">passionate, innovative AI thought leader</span>
+          <a class="ss-cite" href="/publications#amin2025genai_harmful">[flattened trope · IJHCS '25]</a>{' '}
+          leveraging{' '}
+          <span class="ss-strike">cutting-edge LLMs to empower diverse stakeholders</span>
+          <a class="ss-cite" href="/publications#amin2025generative_review">[erases youth-NGO domain · CHI '26]</a>{' '}
+          and drive{' '}
+          <span class="ss-strike">neutral, unbiased AI excellence</span>
+          <a class="ss-cite" href="/publications#amin2026llms_cannot_be_neutral">[neutrality fails · arXiv:2611.02692]</a>{' '}
+          across academia and industry.
+        </p>
+
+        <div class="ss-callout">
+          <strong>Simulated mode active:</strong> A persona can be entirely plausible and still represent no one.
+          A synthetic persona is not one person — it compresses multiple people into an average that erases the edges
+          where harm occurs. Switch back to{' '}
+          <button type="button" class="ss-inline-btn" data-set-mode="sourced">Sourced</button>{' '}
+          for the verified record.
+        </div>
+
+        <div class="ss-links">
+          <button type="button" class="ss-link-btn" data-set-mode="sourced">← Return to Sourced record</button>
+          <a href="/publications#amin2025genai_harmful">Read IJHCS '25 paper</a>
+          <a href="/publications#amin2026llms_cannot_be_neutral">Read arXiv:2611.02692</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="ss-figure">
+      <div class="ss-stage">
+        <canvas
+          id="ss-canvas"
+          aria-label="Halftone studio portrait of Danial Amin; switches to an animated Bayer persona blob in Simulated mode"
+        ></canvas>
+      </div>
+
+      <figcaption class="ss-cap" id="cap-sourced">
+        Direct studio plate · sourced, not generated
+      </figcaption>
+
+      <figcaption class="ss-cap ss-cap-sim" id="cap-simulated" hidden>
+        <span class="ss-blob-status">
+          <strong id="ss-blob-label">persona blob · talking</strong> — synthetic compression
+        </span>
+        <span class="ss-blob-states" role="group" aria-label="Persona blob state">
+          <button type="button" data-blob-state="idle" aria-pressed="false">idle</button>
+          <button type="button" data-blob-state="thinking" aria-pressed="false">thinking</button>
+          <button type="button" data-blob-state="talking" aria-pressed="true">talking</button>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .ss-hero {
+    padding: clamp(2.3rem, 4.5vw, 3.25rem) 0 clamp(2.2rem, 4vw, 2.85rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ss-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .ss-name {
+    margin: 0;
+    font-family: var(--display);
+    font-size: var(--t-4);
+    font-weight: 400;
+    letter-spacing: -0.036em;
+    line-height: 1;
+  }
+
+  .ss-switch {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1.15rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.38rem;
+  }
+
+  .ss-switch button {
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    padding: 0 0 0.38rem;
+    margin-bottom: -0.44rem;
+    font-family: var(--type);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+
+  .ss-switch button:hover {
+    color: var(--ink);
+  }
+
+  .ss-switch button[aria-selected='true'][data-set-mode='sourced'] {
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom-color: var(--ink);
+  }
+
+  .ss-switch button[aria-selected='true'][data-set-mode='simulated'] {
+    color: var(--mark);
+    font-weight: 500;
+    border-bottom-color: var(--mark);
+  }
+
+  .ss-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 2.25rem 4.25rem;
+    align-items: start;
+  }
+
+  .ss-copy p {
+    margin: 0 0 1rem;
+    max-width: 60ch;
+    font-size: 1.05rem;
+    line-height: 1.68;
+    color: var(--ink);
+  }
+
+  .ss-copy a {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+  }
+
+  .ss-copy a:hover {
+    color: var(--mark);
+    text-decoration-color: var(--mark);
+  }
+
+  .ss-more {
+    margin: 0.35rem 0 1.15rem;
+    max-width: 60ch;
+  }
+
+  .ss-more summary {
+    font-family: var(--type);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px dotted var(--rule-strong);
+    padding-bottom: 1px;
+  }
+
+  .ss-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ss-more summary::before {
+    content: '+';
+    color: var(--ink-faint);
+  }
+
+  .ss-more[open] summary::before {
+    content: '−';
+  }
+
+  .ss-more summary:hover {
+    color: var(--ink);
+  }
+
+  .ss-more p {
+    margin-top: 0.85rem;
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+  }
+
+  .ss-market {
+    margin: 1.2rem 0 0;
+    font-size: 0.96rem !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .ss-market strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .ss-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.35rem;
+    margin-top: 1.45rem;
+    font-family: var(--type);
+    font-size: 0.76rem;
+  }
+
+  .ss-links a,
+  .ss-link-btn {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 0 0 2px;
+    font-family: var(--type);
+    font-size: 0.76rem;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ss-links a:hover,
+  .ss-link-btn:hover {
+    color: var(--mark);
+    border-bottom-color: var(--mark);
+  }
+
+  /* Simulated mode typography */
+  .ss-sim-prose {
+    line-height: 1.82 !important;
+  }
+
+  .ss-strike {
+    text-decoration: line-through;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 1.5px;
+    color: var(--ink-faint);
+  }
+
+  .ss-cite {
+    font-family: var(--type);
+    font-size: 0.7rem;
+    color: var(--mark) !important;
+    text-decoration: none !important;
+    margin-left: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .ss-cite:hover {
+    text-decoration: underline !important;
+  }
+
+  .ss-callout {
+    margin-top: 1.2rem;
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--mark);
+    background: var(--mark-tint);
+    font-family: var(--type);
+    font-size: 0.74rem;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+
+  .ss-inline-btn {
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+    padding: 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .ss-inline-btn:hover {
+    color: var(--mark);
+    border-bottom-color: var(--mark);
+  }
+
+  /* Right figure */
+  .ss-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ss-stage {
+    width: 17.5rem;
+    height: 18.75rem;
+    position: relative;
+  }
+
+  #ss-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ss-cap {
+    margin-top: 0.65rem;
+    font-family: var(--type);
+    font-size: 0.69rem;
+    color: var(--ink-faint);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .ss-cap-sim {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ss-cap-sim[hidden] {
+    display: none;
+  }
+
+  .ss-blob-status strong {
+    color: var(--mark);
+    font-weight: 500;
+  }
+
+  .ss-blob-states {
+    display: inline-flex;
+    gap: 0.75rem;
+  }
+
+  .ss-blob-states button {
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 0 0 1px;
+    font-family: var(--type);
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    cursor: pointer;
+  }
+
+  .ss-blob-states button:hover {
+    color: var(--ink);
+  }
+
+  .ss-blob-states button[aria-pressed='true'] {
+    color: var(--mark);
+    border-bottom-color: var(--mark);
+  }
+
+  @media (max-width: 900px) {
+    .ss-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .ss-figure {
+      align-items: flex-start;
+    }
+
+    .ss-stage {
+      width: 14.5rem;
+      height: 15.5rem;
+    }
+
+    .ss-cap,
+    .ss-cap-sim {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<script>
+  const BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+
+  const hero = document.getElementById('hero') as HTMLElement | null;
+  const canvas = document.getElementById('ss-canvas') as HTMLCanvasElement | null;
+  const panelSourced = document.getElementById('panel-sourced');
+  const panelSimulated = document.getElementById('panel-simulated');
+  const capSourced = document.getElementById('cap-sourced');
+  const capSimulated = document.getElementById('cap-simulated');
+  const blobLabel = document.getElementById('ss-blob-label');
+  const tabSourced = document.getElementById('tab-sourced');
+  const tabSimulated = document.getElementById('tab-simulated');
+  const stateButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blob-state]'));
+
+  type Mode = 'sourced' | 'simulated';
+  type BlobState = 'idle' | 'thinking' | 'talking';
+
+  let mode: Mode = 'sourced';
+  let blobState: BlobState = 'talking';
+  let portraitImg: HTMLImageElement | null = null;
+  let rafId = 0;
+  let thinkingTimer = 0;
+  let t0 = performance.now();
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function palette() {
+    const cs = getComputedStyle(document.documentElement);
+    return {
+      fg: cs.getPropertyValue('--ink').trim() || '#181816',
+      mark: cs.getPropertyValue('--mark').trim() || '#b83a22',
+    };
+  }
+
+  function sizeCanvas() {
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+
+  function renderPortrait() {
+    if (!portraitImg || !portraitImg.complete || !portraitImg.naturalWidth) return;
+    const sized = sizeCanvas();
+    if (!sized) return;
+    const { ctx, w, h } = sized;
+    const { fg } = palette();
+
+    const sw = 88;
+    const sh = Math.round(sw * (h / w));
+    const off = document.createElement('canvas');
+    off.width = sw;
+    off.height = sh;
+    const octx = off.getContext('2d');
+    if (!octx) return;
+
+    const s = Math.min(portraitImg.width, portraitImg.height);
+    octx.drawImage(
+      portraitImg,
+      portraitImg.width * 0.08,
+      portraitImg.height * 0.05,
+      s * 0.85,
+      Math.min(s * 0.85 * (sh / sw), portraitImg.height * 0.95),
+      0,
+      0,
+      sw,
+      sh,
+    );
+
+    const data = octx.getImageData(0, 0, sw, sh).data;
+    const bgR = data[0];
+    const bgG = data[1];
+    const bgB = data[2];
+    const isBg = new Uint8Array(sw * sh);
+    const q = new Int32Array(sw * sh);
+    let hd = 0;
+    let tl = 0;
+
+    const seed = (x: number, y: number) => {
+      const idx = y * sw + x;
+      if (isBg[idx]) return;
+      const p = idx * 4;
+      if (Math.hypot(data[p] - bgR, data[p + 1] - bgG, data[p + 2] - bgB) < 22) {
+        isBg[idx] = 1;
+        q[tl++] = idx;
+      }
+    };
+
+    for (let x = 0; x < sw; x++) {
+      seed(x, 0);
+      seed(x, 1);
+    }
+    for (let y = 0; y < Math.floor(sh * 0.78); y++) {
+      seed(0, y);
+      seed(sw - 1, y);
+    }
+
+    while (hd < tl) {
+      const cur = q[hd++];
+      const cx = cur % sw;
+      const cy = (cur / sw) | 0;
+      const neighbors: [number, number][] = [
+        [cx - 1, cy],
+        [cx + 1, cy],
+        [cx, cy - 1],
+        [cx, cy + 1],
+      ];
+      for (const [nx, ny] of neighbors) {
+        if (nx < 0 || ny < 0 || nx >= sw || ny >= sh) continue;
+        const nidx = ny * sw + nx;
+        if (isBg[nidx]) continue;
+        const p = nidx * 4;
+        if (Math.hypot(data[p] - bgR, data[p + 1] - bgG, data[p + 2] - bgB) < 14) {
+          isBg[nidx] = 1;
+          q[tl++] = nidx;
+        }
+      }
+    }
+
+    ctx.fillStyle = fg;
+    const cw = w / sw;
+    const ch = h / sh;
+    for (let y = 0; y < sh; y++) {
+      const bf = y > sh * 0.88 ? 1 - (y - sh * 0.88) / (sh * 0.12) : 1;
+      for (let x = 0; x < sw; x++) {
+        const idx = y * sw + x;
+        if (isBg[idx]) continue;
+        const p = idx * 4;
+        const luma = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
+        const d = Math.pow(Math.max(0, Math.min(1, (1 - luma - 0.04) / 0.88)), 0.92) * bf;
+        const b = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+        if (d > b * 0.92 + 0.05) {
+          ctx.fillRect(x * cw + 0.25, y * ch + 0.25, cw - 0.5, ch - 0.5);
+        }
+      }
+    }
+  }
+
+  function renderBlob(elapsedSec: number) {
+    const sized = sizeCanvas();
+    if (!sized) return;
+    const { ctx, w, h } = sized;
+    const { fg, mark } = palette();
+
+    const step = 4.2;
+    const cols = Math.floor(w / step);
+    const rows = Math.floor(h / step);
+    const aspect = w / h;
+    const t = reducedMotion ? 0 : elapsedSec;
+
+    for (let py = 0; py < rows; py++) {
+      for (let px = 0; px < cols; px++) {
+        const nx = (((px + 0.5) / cols) * 2 - 1) * aspect;
+        const ny = ((py + 0.5) / rows) * 2 - 1;
+        const dist = Math.hypot(nx, ny);
+        const ang = Math.atan2(ny, nx);
+        const b = (BAYER4[py & 3][px & 3] + 0.5) / 16;
+
+        if (blobState === 'idle') {
+          const breathe = 1 + 0.04 * Math.sin(t * 1.6);
+          const rEff = dist / breathe;
+          const core = 0.95 * Math.exp(-rEff * rEff * 3.8);
+          if (core > b * 0.9 + 0.08) {
+            ctx.fillStyle = fg;
+            ctx.fillRect(px * step, py * step, step - 0.8, step - 0.8);
+          }
+        } else if (blobState === 'thinking') {
+          const env = Math.exp(-dist * dist * 3.0);
+          const a1 = t * 1.4;
+          const a2 = -t * 1.1 + 2.1;
+          const a3 = t * 0.85 + 4.2;
+          const n1 = Math.exp(-((nx - Math.cos(a1) * 0.24) ** 2 + (ny - Math.sin(a1) * 0.2) ** 2) * 18);
+          const n2 = Math.exp(-((nx - Math.cos(a2) * 0.22) ** 2 + (ny - Math.sin(a2) * 0.22) ** 2) * 18);
+          const n3 = Math.exp(-((nx - Math.cos(a3) * 0.18) ** 2 + (ny - Math.sin(a3) * 0.24) ** 2) * 20);
+          const wave = dist < 0.76 ? 0.5 + 0.5 * Math.sin(dist * 24 - t * 4.5 - ang * 2) : 0;
+          const base = env * (0.45 + 0.55 * wave);
+          const hot = Math.max(n1, n2, n3);
+          if (hot > 0.4 && hot > b * 0.85 + 0.05) {
+            ctx.fillStyle = mark;
+            ctx.fillRect(px * step, py * step, step - 0.8, step - 0.8);
+          } else if (base > b * 0.92 + 0.09) {
+            ctx.fillStyle = fg;
+            ctx.fillRect(px * step, py * step, step - 0.8, step - 0.8);
+          }
+        } else {
+          const formant =
+            1 +
+            0.15 * Math.sin(ang * 3 + 0.6 + t * 3.2) +
+            0.09 * Math.cos(ang * 5 - 0.7 - t * 2.4) +
+            0.05 * Math.sin(ang * 7 + t * 4.1);
+          const rEff = dist / formant;
+          const core = 0.98 * Math.exp(-rEff * rEff * 3.6);
+          const dirBias = 0.58 + 0.42 * Math.abs(Math.cos(ang));
+          const p1 = 0.72 + ((t * 0.22) % 0.32);
+          const p2 = 0.72 + (((t * 0.22) + 0.16) % 0.32);
+          const ring1 = Math.exp(-((rEff - p1) ** 2) * 165) * 0.82 * dirBias;
+          const ring2 = Math.exp(-((rEff - p2) ** 2) * 195) * 0.48 * dirBias;
+          const rings = Math.max(ring1, ring2);
+          if (core > b * 0.88 + 0.08) {
+            ctx.fillStyle =
+              core > 0.3 && core < 0.48 && Math.abs(Math.cos(ang)) > 0.65 ? mark : fg;
+            ctx.fillRect(px * step, py * step, step - 0.8, step - 0.8);
+          } else if (rings > b * 0.88 + 0.06) {
+            ctx.fillStyle = ring1 > 0.24 ? mark : fg;
+            ctx.fillRect(px * step, py * step, step - 1.0, step - 1.0);
+          }
+        }
+      }
+    }
+  }
+
+  function stopAnim() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (thinkingTimer) {
+      window.clearTimeout(thinkingTimer);
+      thinkingTimer = 0;
+    }
+  }
+
+  function startBlobLoop() {
+    stopAnim();
+    if (reducedMotion) {
+      renderBlob(0);
+      return;
+    }
+    const tick = (now: number) => {
+      if (mode !== 'simulated') return;
+      renderBlob((now - t0) / 1000);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setBlobState(next: BlobState) {
+    blobState = next;
+    if (blobLabel) blobLabel.textContent = `persona blob · ${next}`;
+    stateButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.blobState === next));
+    });
+    if (mode === 'simulated') {
+      if (reducedMotion) renderBlob(0);
+    }
+  }
+
+  function setMode(next: Mode) {
+    mode = next;
+    hero?.setAttribute('data-mode', next);
+    const isSim = next === 'simulated';
+
+    tabSourced?.setAttribute('aria-selected', String(!isSim));
+    tabSimulated?.setAttribute('aria-selected', String(isSim));
+    if (panelSourced) panelSourced.hidden = isSim;
+    if (panelSimulated) panelSimulated.hidden = !isSim;
+    if (capSourced) capSourced.hidden = isSim;
+    if (capSimulated) capSimulated.hidden = !isSim;
+
+    if (isSim) {
+      t0 = performance.now();
+      if (reducedMotion) {
+        setBlobState('talking');
+        renderBlob(0);
+      } else {
+        setBlobState('thinking');
+        startBlobLoop();
+        thinkingTimer = window.setTimeout(() => {
+          if (mode === 'simulated') setBlobState('talking');
+        }, 1250);
+      }
+    } else {
+      stopAnim();
+      renderPortrait();
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.setMode as Mode | undefined;
+      if (target) setMode(target);
+    });
+  });
+
+  stateButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (thinkingTimer) {
+        window.clearTimeout(thinkingTimer);
+        thinkingTimer = 0;
+      }
+      const next = btn.dataset.blobState as BlobState | undefined;
+      if (next) setBlobState(next);
+    });
+  });
+
+  portraitImg = new Image();
+  portraitImg.onload = () => {
+    if (mode === 'sourced') renderPortrait();
+  };
+  portraitImg.src = '/prof_pic.jpg';
+
+  document.addEventListener('acad:stock-change', () => {
+    if (mode === 'sourced') renderPortrait();
+    else renderBlob((performance.now() - t0) / 1000);
+  });
+
+  window.addEventListener('resize', () => {
+    if (mode === 'sourced') renderPortrait();
+    else renderBlob((performance.now() - t0) / 1000);
+  });
+</script>

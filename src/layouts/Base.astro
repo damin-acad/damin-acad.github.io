@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-import { tally } from '../lib/publications';
 
 interface Props {
   title?: string;
@@ -15,14 +14,13 @@ const {
 
 const pageTitle = title
   ? `${title} · ${site.name}`
-  : `${site.name} — HCI & AI Evaluation Research`;
+  : `${site.name} — Research`;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const nav = [
-  { href: '/', code: '01', label: 'Dossier' },
-  { href: '/publications', code: '02', label: `Publications (${tally.total})` },
-  { href: '/writing', code: '03', label: 'Writing' },
-  { href: '/cv', code: '04', label: 'CV' },
+  { href: '/publications', label: 'Publications' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/cv', label: 'CV' },
 ];
 ---
 
@@ -34,7 +32,7 @@ const nav = [
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#F4F4F0" id="meta-theme" />
+    <meta name="theme-color" content="#F5F5F1" id="meta-theme" />
     <link rel="canonical" href={Astro.site ? new URL(path, Astro.site).href : Astro.url.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,7 +52,7 @@ const nav = [
           if (s === 'black' || s === 'cream') {
             document.documentElement.setAttribute('data-stock', s);
             var m = document.getElementById('meta-theme');
-            if (m) m.setAttribute('content', s === 'black' ? '#0D0D0C' : '#F4F4F0');
+            if (m) m.setAttribute('content', s === 'black' ? '#0E0E0D' : '#F5F5F1');
           }
         } catch (e) {}
       })();
@@ -64,60 +62,32 @@ const nav = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="topbar-id" href="/">
-          <strong>ACADEMIC.DANIALAMIN.COM</strong>
-          <span class="topbar-rev">ORCID {site.socials.orcidId}</span>
+    <div class="shell">
+      <header class="site-head">
+        <a class="site-brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+          {site.name}
         </a>
 
-        <nav class="nav" aria-label="Primary">
+        <nav class="site-nav" aria-label="Primary">
           {
             nav.map((item) => {
-              const active =
-                item.href === '/'
-                  ? path === '/'
-                  : path === item.href || path.startsWith(`${item.href}/`);
+              const active = path === item.href || path.startsWith(`${item.href}/`);
               return (
                 <a href={item.href} aria-current={active ? 'page' : undefined}>
-                  <span class="nav-code">[{item.code}]</span> {item.label}
+                  {item.label}
                 </a>
               );
             })
           }
-        </nav>
-
-        <div class="topbar-actions">
-          <button class="stock-btn" type="button" id="stock" aria-label="Toggle paper stock">
-            <span id="stock-label">Dark stock</span> ◐
-          </button>
-          <a class="sister-link" href={site.portfolio} rel="noopener" target="_blank">
+          <a class="site-sister" href={site.portfolio} rel="noopener" target="_blank">
             danialamin.com ↗
           </a>
-        </div>
-      </div>
-    </header>
+          <button class="stock-btn" type="button" id="stock" aria-label="Toggle light or dark stock">
+            <span id="stock-label">Dark</span>
+          </button>
+        </nav>
+      </header>
 
-    {
-      site.market?.active && (
-        <div class="market-bar" role="region" aria-label="Academic job market status">
-          <div class="market-inner">
-            <p class="market-notice">
-              <strong>ACADEMIC MARKET · {site.market.cycle}</strong>
-              <span>{site.market.headline}</span>
-            </p>
-            <div class="market-packet">
-              <a href={site.cv} download>CV (PDF)</a>
-              <a href="/#research-statement">Research Statement</a>
-              <a href={site.socials.scholar} rel="noopener" target="_blank">Scholar ↗</a>
-              <a href={`mailto:${site.email}`}>Email</a>
-            </div>
-          </div>
-        </div>
-      )
-    }
-
-    <div class="shell">
       <main id="main"><slot /></main>
 
       <footer class="foot">
@@ -133,7 +103,7 @@ const nav = [
           <a href={site.portfolio} rel="noopener" target="_blank">danialamin.com ↗</a>
         </div>
         <p class="foot-meta">
-          © {new Date().getFullYear()} {site.name} · {site.location} · Publications compiled from <code>papers.bib</code> · Schibsted Grotesk &amp; JetBrains Mono
+          © {new Date().getFullYear()} {site.name} · {site.location} · ORCID {site.socials.orcidId} · Compiled from <code>papers.bib</code>
         </p>
       </footer>
     </div>
@@ -146,8 +116,8 @@ const nav = [
 
       function syncStockUi() {
         const isDark = root.getAttribute('data-stock') === 'black';
-        if (stockLabel) stockLabel.textContent = isDark ? 'Light stock' : 'Dark stock';
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0D0D0C' : '#F4F4F0');
+        if (stockLabel) stockLabel.textContent = isDark ? 'Light' : 'Dark';
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0E0E0D' : '#F5F5F1');
         document.dispatchEvent(new CustomEvent('acad:stock-change', { detail: { dark: isDark } }));
       }
 

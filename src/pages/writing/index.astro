@@ -13,16 +13,15 @@ const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: '2-digit' });
 ---
 
-<Base title="writing" description="Long-form essays on generative AI, personas and evaluation.">
-  <section class="section" data-set>
-    <p class="section-tab">Fig. 2 — long form</p>
+<Base title="Writing" description="Long-form essays on generative AI, personas, and evaluation.">
+  <header class="page-head" data-set>
     <h1 class="page-title">Writing</h1>
     <p class="page-lede">
       {posts.length} essays, {words.toLocaleString('en-GB')} words. These are the full versions —
       <a href={site.portfolio} rel="noopener" target="_blank">danialamin.com</a> carries short
       extracts of the same pieces.
     </p>
-  </section>
+  </header>
 
   <section class="section" data-set>
     <ul class="pubs">
@@ -34,8 +33,6 @@ const fmt = (d: Date) =>
               <Plate seed={p.id} size={32} class="pub-plate" />
             </span>
             <h3 class="pub-title"><a href={`/writing/${p.id}`}>{p.data.title}</a></h3>
-            {/* the excerpt is 40+ words x 27 rows; the title and length are
-                enough for an index, and the piece itself is one click away */}
             <p class="pub-meta">
               <span>{fmt(p.data.date)}</span>
               <span>{wc(p).toLocaleString('en-GB')} words</span>

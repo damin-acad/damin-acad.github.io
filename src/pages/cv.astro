@@ -24,20 +24,19 @@ const summaryText =
   title="CV"
   description={`${site.doctorate.role} at ${site.doctorate.affiliation} (${site.doctorate.group}) and ${site.post.role} at ${site.post.org}.`}
 >
-  <section class="section" data-set>
-    <p class="section-tab">Curriculum Vitae — {site.market.cycle} Academic Market</p>
+  <header class="page-head" data-set>
     <h1 class="page-title">Curriculum Vitae</h1>
     <p class="page-lede">
       {site.doctorate.role} at {site.doctorate.affiliation} ({site.doctorate.group}) · {site.post.role} at {site.post.org}, {site.post.parent}.
       {' '}<a href={site.cv} download>Download PDF ↓</a>
     </p>
     {summaryText && <p class="cv-summary">{summaryText}</p>}
-  </section>
+  </header>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">01 / Experience</h2>
-      <span class="section-count">Research &amp; Applied AI Leadership</span>
+      <h2 class="section-title">Experience</h2>
+      <span class="section-count">Research &amp; Applied AI</span>
     </div>
     <ul class="cv-posts">
       {
@@ -63,26 +62,28 @@ const summaryText =
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">02 / Education, Service &amp; Awards</h2>
-      <span class="section-count">Synced from cv.yml</span>
+      <h2 class="section-title">Education, Service &amp; Awards</h2>
+      <span class="section-count">Compiled from cv.yml</span>
     </div>
     <Record />
   </section>
 
   <section class="section" data-set>
     <div class="section-head">
-      <h2 class="section-title">03 / Publications</h2>
-      <span class="section-count">{tally.landed} peer-reviewed · {tally.preprints} preprints · {tally.inReview} in review</span>
+      <h2 class="section-title">Publications</h2>
+      <span class="section-count">
+        {tally.landed} peer-reviewed · {tally.preprints} preprints · {tally.inReview} in review
+      </span>
     </div>
     <p class="page-lede">
-      The complete record with inline BibTeX on every entry is on <a href="/publications">the publications page →</a>.
+      The complete bibliography with inline BibTeX on every entry is on <a href="/publications">the publications page →</a>.
     </p>
   </section>
 </Base>
 
 <style>
   .cv-summary {
-    max-width: 68ch;
+    max-width: 66ch;
     margin: 1rem 0 0;
     line-height: 1.65;
     color: var(--ink-soft);
@@ -92,6 +93,7 @@ const summaryText =
     list-style: none;
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--rule);
   }
 
   .cv-post {
@@ -120,7 +122,7 @@ const summaryText =
     margin-left: auto;
     font-family: var(--type);
     font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     color: var(--ink-faint);
     white-space: nowrap;
   }
@@ -129,11 +131,11 @@ const summaryText =
     margin: 0.45rem 0 0;
     padding-left: 1.1rem;
     color: var(--ink-soft);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
   }
 
   .cv-post-did li {
     margin-top: 0.25rem;
-    line-height: 1.52;
+    line-height: 1.54;
   }
 </style>

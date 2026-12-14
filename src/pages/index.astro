@@ -1,53 +1,108 @@
 ---
 import Base from '../layouts/Base.astro';
-import PersonaApparatus from '../components/PersonaApparatus.astro';
-import ResearcherDeck from '../components/ResearcherDeck.astro';
-import PublicationList from '../components/PublicationList.astro';
+import SourcedSimulatedHero from '../components/SourcedSimulatedHero.astro';
 import News from '../components/News.astro';
 import Record from '../components/Record.astro';
 import site from '../data/site.json';
-import { tally } from '../lib/publications';
+import { selected as selectedPubs, tally, venueOf } from '../lib/publications';
+
+function authorLine(authors: string[]) {
+  return authors.map((a) => (a === site.name ? `<b>${a}</b>` : a)).join(', ');
+}
+
+function shortVenue(p: (typeof selectedPubs)[number]) {
+  if (p.abbr === 'arXiv' && p.doi) {
+    const id = p.doi.replace(/^10\.48550\//i, '');
+    return id;
+  }
+  return venueOf(p);
+}
 ---
 
 <Base>
-  <header class="dossier-masthead">
-    <h1 class="dossier-name">{site.name}</h1>
-    <p class="dossier-affil">
-      <strong>{site.doctorate.role}, {site.doctorate.affiliation} ({site.doctorate.group})</strong><br />
-      {site.post.role}, {site.post.org} · {site.location} · ORCID {site.socials.orcidId}
-    </p>
-  </header>
+  <SourcedSimulatedHero />
 
-  <PersonaApparatus />
-
-  <ResearcherDeck />
-
-  <section class="section" data-set id="publications">
+  <section class="section section--tight" data-set id="publications">
     <div class="section-head">
-      <h2 class="section-title">03 / Selected Publications Ledger</h2>
+      <h2 class="section-title">Selected Publications</h2>
       <span class="section-count">
-        <a href="/publications">
-          All {tally.total} works ({tally.landed} peer-reviewed · {tally.preprints} preprints · {tally.inReview} in review) →
-        </a>
+        {tally.landed} peer-reviewed · {tally.preprints} preprints · {tally.inReview} in review ·{' '}
+        <a href="/publications">All {tally.total} works →</a>
       </span>
     </div>
-    <PublicationList selectedOnly plates={false} />
+
+    <ul class="pub-ledger">
+      {
+        selectedPubs.map((p) => {
+          const primaryHref = p.doi
+            ? `https://doi.org/${p.doi}`
+            : p.links[0]?.href ?? `/publications#${p.key}`;
+          const isExternal = primaryHref.startsWith('http');
+          return (
+            <li class="pub-ledger-row" id={p.key}>
+              <span class="pub-ledger-yr">{p.year}</span>
+              <span class="pub-ledger-venue">{shortVenue(p)}</span>
+              <div class="pub-ledger-main">
+                <h3 class="pub-ledger-title">
+                  <a
+                    href={primaryHref}
+                    rel={isExternal ? 'noopener' : undefined}
+                    target={isExternal ? '_blank' : undefined}
+                  >
+                    {p.title}
+                  </a>
+                </h3>
+                <p class="pub-ledger-authors" set:html={authorLine(p.authors)} />
+              </div>
+              <div class="pub-ledger-links">
+                {p.doi && (
+                  <a href={`https://doi.org/${p.doi}`} rel="noopener" target="_blank">
+                    {p.abbr === 'arXiv' ? 'arXiv' : 'DOI'}
+                  </a>
+                )}
+                {!p.doi &&
+                  p.links.slice(0, 1).map((l) => (
+                    <a href={l.href} rel="noopener" target="_blank">
+                      {l.label}
+                    </a>
+                  ))}
+                <button type="button" data-ledger-bib={p.key}>
+                  BibTeX
+                </button>
+              </div>
+              <div class="pub-ledger-bib" id={`ledger-bib-${p.key}`} hidden>
+                <pre>{p.raw}</pre>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
   </section>
 
   {/* id="news" preserves the /news redirect from the legacy al-folio path */}
   <section class="section" data-set id="news">
     <div class="section-head">
-      <h2 class="section-title">04 / Recent Research Updates</h2>
-      <span class="section-count">Milestones, talks &amp; launches</span>
+      <h2 class="section-title">Recent Updates</h2>
+      <span class="section-count">Papers, talks &amp; milestones</span>
     </div>
     <News />
   </section>
 
   <section class="section" data-set id="record">
     <div class="section-head">
-      <h2 class="section-title">05 / Education, Service &amp; Awards</h2>
+      <h2 class="section-title">Education, Service &amp; Awards</h2>
       <span class="section-count"><a href="/cv">Full CV &amp; experience →</a></span>
     </div>
     <Record />
   </section>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-ledger-bib]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(`ledger-bib-${btn.dataset.ledgerBib}`);
+      if (box) box.hidden = !box.hidden;
+    });
+  });
+</script>
